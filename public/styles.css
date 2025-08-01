@@ -1,0 +1,20 @@
+body {
+  background: #f8f9fa;
+  min-height: 100vh;
+}
+
+.card {
+  border-radius: 1rem;
+}
+
+footer {
+  color: #999;
+}
+
+a {
+  text-decoration: none;
+}
+
+a:hover {
+  text-decoration: underline;
+}

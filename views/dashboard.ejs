@@ -1,0 +1,52 @@
+<% title = "Dashboard" %>
+
+<div class="container py-4">
+  <div class="d-flex justify-content-between align-items-center mb-4">
+    <h2 class="fw-bold mb-0">Dashboard</h2>
+    <a href="/logout" class="btn btn-outline-secondary btn-sm">Logout</a>
+  </div>
+
+  <h4 class="mb-3">Welcome, <%= user.username %>!</h4>
+
+  <!-- Add New TODO -->
+  <form class="input-group mb-4" action="/dashboard" method="POST">
+    <input
+      type="text"
+      name="text"
+      class="form-control"
+      placeholder="Your todo..."
+      required
+    />
+    <button class="btn btn-primary" type="submit">Add</button>
+  </form>
+
+  <!-- Your TODOs List -->
+  <h5 class="mb-3">Your TODOs</h5>
+  <ul class="list-group">
+    <% if (todos && todos.length > 0) { %> <% todos.forEach(todo => { %>
+    <li
+      class="list-group-item d-flex justify-content-between align-items-center flex-wrap mb-2 <%= todo.done ? 'list-group-item-success' : '' %>"
+    >
+      <div>
+        <% if (todo.done) { %>
+        <s><%= todo.text %></s>
+        <% } else { %> <%= todo.text %> <% } %>
+      </div>
+      <div class="btn-group">
+        <% if (!todo.done) { %>
+        <form action="/dashboard/<%= todo.id %>/done" method="POST">
+          <button type="submit" class="btn btn-success btn-sm">Done</button>
+        </form>
+        <% } %>
+        <form action="/dashboard/<%= todo.id %>/delete" method="POST">
+          <button type="submit" class="btn btn-outline-danger btn-sm ms-2">
+            Delete
+          </button>
+        </form>
+      </div>
+    </li>
+    <% }); %> <% } else { %>
+    <li class="list-group-item text-center text-muted">No todos yet!</li>
+    <% } %>
+  </ul>
+</div>
